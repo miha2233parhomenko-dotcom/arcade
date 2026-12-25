@@ -391,7 +391,7 @@ end
 local dfpwm = require "cc.audio.dfpwm"
 
 local hexstr = "0123456789abcdef"
-local file, err = fs.open(shell.resolve(...), "rb")
+local file, err = assert(http.get('https://raw.githubusercontent.com/miha2233parhomenko-dotcom/arcade/main/video.32vid', nil, true))
 if not file then error(err) end
 if file.read(4) ~= "32VD" then file.close() error("Not a 32vid file") end
 local width, height, fps, nStreams, flags = ("<HHBBH"):unpack(file.read(8))
